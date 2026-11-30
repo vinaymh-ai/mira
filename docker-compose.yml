@@ -1,0 +1,32 @@
+# Start Mira with one command:   docker compose up --build
+# Then open http://localhost:3000
+#
+# Without a .env file Mira runs on its built-in rule engine. Copy .env.example
+# to .env and set LLM_API_KEY to turn on the LLM JSON call and semantic recall.
+services:
+  mira:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      PORT: "3000"
+      # Any OpenAI-compatible API. The default points at FreeLLM running on the host.
+      LLM_API_KEY: "${LLM_API_KEY:-}"
+      LLM_BASE_URL: "${LLM_DOCKER_BASE_URL:-http://host.docker.internal:3001/v1}"
+      LLM_MODEL: "${LLM_MODEL:-auto}"
+      LLM_FALLBACK_MODEL: "${LLM_FALLBACK_MODEL:-}"
+      EMBED_MODEL: "${EMBED_MODEL:-auto}"
+      # Optional: Sarvam Bulbul voice for spoken replies. Empty means the browser voice.
+      SARVAM_API_KEY: "${SARVAM_API_KEY:-}"
+      # Minutes east of UTC used to date the demo data (330 = IST).
+      TZ_OFFSET_MINUTES: "${TZ_OFFSET_MINUTES:-330}"
+      # Set to "false" to start with an empty memory instead of demo data.
+      SEED_DEMO: "${SEED_DEMO:-true}"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    volumes:
+      - mira-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  mira-data:

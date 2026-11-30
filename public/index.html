@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EFE6">
+  <meta name="description" content="Mira is a voice-first personal memory companion. Speak, and Mira remembers.">
+  <title>Mira · speak, and it is remembered</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231E1B16'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E8A013'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <div id="app">
+    <header class="top">
+      <div class="brand"><span class="dot" aria-hidden="true"></span>Mira</div>
+      <div class="top-right"><button class="badge" id="mute" type="button" aria-pressed="false">Sound on</button><button class="badge" id="engineBadge" type="button" title="Tap for details">Built-in engine</button></div>
+    </header>
+
+    <main>
+      <!-- HOME -->
+      <section class="view active" id="view-home" aria-label="Home">
+        <div id="talk" aria-live="polite"></div>
+
+        <form class="composer" id="composer" autocomplete="off">
+          <label class="sr" for="say">Tell Mira something, or ask a question</label>
+          <textarea id="say" rows="3" placeholder="Hold your Wispr Flow key and speak."></textarea>
+          <div class="autobar" id="autobar" hidden><span></span><em>Sending. Tap here to keep editing.</em></div>
+          <div class="level" id="level" hidden><i></i></div>
+          <div class="composer-row">
+            <button class="mic" id="mic" type="button" aria-label="Speak using the browser microphone" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3Zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V22h2v-3.08A7 7 0 0 0 19 12h-2Z"/></svg>
+            </button>
+            <div class="hint" id="hint">Hold your Wispr Flow key and speak.</div>
+            <button class="send stop" id="stop" type="button" hidden>Stop</button>
+            <button class="send" id="send" type="submit">Send</button>
+          </div>
+        </form>
+
+        <details class="demo" id="demo" open>
+          <summary>Try the demo, one tap at a time</summary>
+          <ol id="demoList"></ol>
+        </details>
+
+        <h2 class="h">Pending reminders</h2>
+        <div id="reminders" class="cards"></div>
+
+        <h2 class="h">Today</h2>
+        <div id="today" class="cards"></div>
+      </section>
+
+      <!-- MEMORIES -->
+      <section class="view" id="view-memories" aria-label="Memories">
+        <h1 class="title">Memories</h1>
+        <input id="search" class="search" type="search" placeholder="Search words, people or topics" aria-label="Search memories">
+        <div class="chips" id="filters" role="tablist"></div>
+        <div id="timeline"></div>
+      </section>
+
+      <!-- PEOPLE -->
+      <section class="view" id="view-people" aria-label="People">
+        <div id="people"></div>
+      </section>
+
+      <!-- PROMISES -->
+      <section class="view" id="view-promises" aria-label="Promises">
+        <h1 class="title">Commitments</h1>
+        <div id="promises"></div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="view" id="view-settings" aria-label="Settings">
+        <h1 class="title">Dictionary</h1>
+        <div id="settings"></div>
+      </section>
+    </main>
+
+    <nav class="tabs" aria-label="Sections">
+      <button data-tab="home" class="active" type="button"><span>Home</span></button>
+      <button data-tab="memories" type="button"><span>Memories</span></button>
+      <button data-tab="people" type="button"><span>People</span></button>
+      <button data-tab="promises" type="button"><span>Commitments</span><i id="openCount" hidden></i></button>
+      <button data-tab="settings" type="button"><span>Dictionary</span></button>
+    </nav>
+
+    <div id="toasts" aria-live="assertive"></div>
+  </div>
+  <noscript><p style="padding:24px">Mira needs JavaScript to run.</p></noscript>
+  <script src="/app.js"></script>
+</body>
+</html>
