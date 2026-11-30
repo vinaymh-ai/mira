@@ -94,6 +94,14 @@ async function api(req, res, url) {
     return send(res, 200, JSON.stringify({ exported_at: new Date().toISOString(), people: d.people, terms: d.terms || [], memories: d.memories.map(lean), reminders: d.reminders }, null, 2), { 'content-disposition': 'attachment; filename="mira-export.json"' });
   }
 
+  // No login in this demo, so refuse state changes sent by another site's page (CSRF).
+  if (method !== 'GET') {
+    const origin = req.headers.origin;
+    let sameSite = !origin;
+    try { if (origin) sameSite = new URL(origin).host === req.headers.host; } catch (e) { sameSite = false; }
+    if (!sameSite) return send(res, 403, { error: 'Forbidden' });
+  }
+
   const body = method === 'GET' ? {} : await readBody(req);
 
   if (method === 'POST' && parts[0] === 'utter') {
